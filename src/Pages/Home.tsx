@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import styled from "styled-components";
 
 type Rocket = {
     id: string;
@@ -10,6 +11,20 @@ type Rocket = {
     flickr_images: string[];
 }
 
+const Header =styled.header`
+    padding:40px 24px;
+    background-color:#4f46e5;
+    color:white;
+    text-align: center;
+`
+const HeaderTitle = styled.h1`
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+`
+const Wrapper = styled.div`
+    padding:32px 24px;
+`
 
 function Home() {
     const [loading, setLoading] = useState(true);
@@ -25,16 +40,16 @@ function Home() {
     }, []);
 
     return <>
-        <div>
-            <h1>🚀 SpaceX Rocket Archive</h1>
-        </div>
-        <div>
+        <Header>
+            <HeaderTitle>🚀 SpaceX Rocket Archive</HeaderTitle>
+        </Header>
+        <Wrapper>
             {loading ? <div>Loading...</div> :
                 <div>
 
                 </div>
             }
-        </div>
+        </Wrapper>
     </>;
 }
 
