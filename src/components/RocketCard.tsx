@@ -31,7 +31,7 @@ const Country = styled.div`
 
 function RocketCard({data} : {data: Rocket}) {
     //Home.tsx 화면에서 실질적으로 Rocket의 정보를 보여주는 컴포넌트
-    return <Card to = {`/rocket/&{data.id}`}>
+    return <Card to = {`/rocket/${data.id}`}>
         <Title>{data.name}</Title>
         <Country>{data.country}</Country>
     </Card>
