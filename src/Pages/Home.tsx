@@ -18,13 +18,24 @@ function Home() {
     useEffect(() => {
         fetch("https://api.spacexdata.com/v4/rockets")
             .then(res => res.json())
-            .then((data:Rocket[]) => {
+            .then((data: Rocket[]) => {
                 setRockets(data);
                 setLoading(false);
             })
     }, []);
 
-    return <>Home</>;
+    return <>
+        <div>
+            <h1>🚀 SpaceX Rocket Archive</h1>
+        </div>
+        <div>
+            {loading ? <div>Loading...</div> :
+                <div>
+
+                </div>
+            }
+        </div>
+    </>;
 }
 
 export default Home;
