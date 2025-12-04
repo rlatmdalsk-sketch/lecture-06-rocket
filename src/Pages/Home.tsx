@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import styled from "styled-components";
+import RocketCard from "../components/RocketCard.tsx";
 
 type Rocket = {
     id: string;
@@ -11,10 +12,10 @@ type Rocket = {
     flickr_images: string[];
 }
 
-const Header =styled.header`
-    padding:40px 24px;
-    background-color:#4f46e5;
-    color:white;
+const Header = styled.header`
+    padding: 40px 24px;
+    background-color: #4f46e5;
+    color: white;
     text-align: center;
 `
 const HeaderTitle = styled.h1`
@@ -23,7 +24,14 @@ const HeaderTitle = styled.h1`
     font-weight: bold;
 `
 const Wrapper = styled.div`
-    padding:32px 24px;
+    padding: 32px 24px;
+`
+
+const FlexList = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-sizing: border-box;
 `
 
 function Home() {
@@ -45,9 +53,11 @@ function Home() {
         </Header>
         <Wrapper>
             {loading ? <div>Loading...</div> :
-                <div>
-
-                </div>
+                <FlexList>
+                    {rockets.map((rocket,index) => {
+                        return <RocketCard key={index} data={rocket}/>;
+                    })}
+                </FlexList>
             }
         </Wrapper>
     </>;
